@@ -1,7 +1,7 @@
 // ======= CAMBIA SOLO ESTAS 3 LÍNEAS =======
-const API = 'PEGA_AQUI_LA_URL_QUE_ACABA_EN_/exec';
-const INSTAGRAM = 'tu_usuario';      // sin @
-const NOMBRE = 'Menú Resuelto';      // nombre de tu servicio
+const API = 'https://script.google.com/macros/s/AKfycbyYs3YqqTd74h9ZeC6WNp6LeLDBrE4jUxm7H3ePl0Jv3aC6qJGCGqX7dA4ZJrMdxyAP/exec';
+const INSTAGRAM = 'aaa19mario';      // sin @
+const NOMBRE = 'Mi menú organizado';      // nombre de tu servicio
 // ==========================================
 
 const CIERRE = new Date('2027-01-03T13:00:00+01:00'); // igual que en Code.gs
