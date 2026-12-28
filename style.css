@@ -1,0 +1,90 @@
+:root{--fondo:#f3f7ee;--tinta:#32173a;--hoja:#236b45;--limon:#ffd83d;--tomate:#e4512f;--menta:#d5efd9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.5 'Bricolage Grotesque',system-ui,sans-serif}
+header{background:var(--tinta);color:#fff;padding:20px 20px 32px}
+header>*{max-width:560px;margin-left:auto;margin-right:auto}
+a{color:inherit;font-weight:800}
+strong{font-weight:800}
+:focus-visible{outline:3px solid var(--hoja);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Cabecera */
+.marca{font-weight:800;color:var(--limon);margin-top:0}
+h1{font-size:clamp(2.4rem,11.5vw,3.8rem);line-height:1;margin-top:0;margin-bottom:20px;font-weight:800;text-wrap:balance}
+h1 span{color:var(--limon)}
+.portada{position:relative;height:220px;border-radius:24px;overflow:hidden}
+.portada svg,.portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.entradilla{font-size:1.25rem;line-height:1.35}
+.entradilla b,.fechas b{color:var(--limon)}
+#cuenta{display:flex;gap:8px}
+#cuenta p{flex:1;margin:0;padding:10px 4px;border-radius:14px;background:var(--tomate);text-align:center;font-size:.9rem}
+#cuenta b{display:block;font-size:2.1rem;line-height:1.1;font-variant-numeric:tabular-nums}
+#cuenta .cerrado{font-size:1.15rem;font-weight:800;padding:14px}
+
+/* Contadores */
+.marcador{display:flex;gap:8px;margin-top:16px;margin-bottom:8px}
+.marcador p{flex:1;margin:0;padding:10px 6px;border-radius:14px;background:#fff;color:var(--tinta);text-align:center;font-size:.9rem;line-height:1.3}
+.marcador b{display:block;font-size:2.3rem;line-height:1.1;color:var(--tomate);font-variant-numeric:tabular-nums}
+
+/* Bloques */
+section{width:calc(100% - 24px);max-width:600px;margin:20px auto;padding:28px 20px;border-radius:28px;scroll-margin-top:12px}
+.blanco{background:#fff}.menta{background:var(--menta)}.limon{background:var(--limon)}
+h2{font-size:2.2rem;line-height:1.05;font-weight:800;margin:0 0 16px;color:var(--tomate);text-wrap:balance}
+.menta h2{color:var(--hoja)}.limon h2{color:var(--tinta)}
+h3{font-size:1.5rem;line-height:1.15;margin:0 0 8px}
+ul,ol{padding:0;margin:0;list-style:none}
+li strong{display:block;font-size:1.15rem;line-height:1.25}
+
+.premios li{display:flex;gap:14px;align-items:center;border-radius:18px;padding:14px 16px;margin:10px 0;background:var(--menta)}
+.premios b{font-size:2.6rem;line-height:1;min-width:56px;text-align:center}
+.premios .gordo{background:var(--limon);padding:22px 16px}
+.premios .gordo b{font-size:3.6rem}
+.premios .nutri{background:var(--tinta);color:#fff;padding:22px 16px}
+.premios .nutri b{color:var(--limon);font-size:3.6rem}
+
+.pasos{counter-reset:paso}
+.pasos li{counter-increment:paso;position:relative;padding:0 0 18px 60px}
+.pasos li:last-child{padding-bottom:0}
+.pasos li:before{content:counter(paso);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--hoja);color:#fff;font-weight:800;font-size:1.4rem;display:grid;place-items:center}
+
+/* Formulario */
+label{display:block;margin:14px 0 6px;font-weight:800}
+input:not([type=radio]){width:100%;margin-top:4px;padding:14px;border:2px solid var(--tinta);border-radius:12px;font:inherit;background:#fff;color:var(--tinta)}
+fieldset{border:0;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}
+legend{font-weight:800;margin-bottom:6px}
+.via{flex:1;margin:0;padding:14px 10px;background:#fff;border:2px solid transparent;border-radius:12px;white-space:nowrap;cursor:pointer}
+.via:has(:checked){border-color:var(--tinta)}
+input[type=radio]{width:18px;height:18px;margin:0 4px 0 0;vertical-align:-3px;accent-color:var(--hoja)}
+#ayuda{margin:0;font-size:.95rem}
+.trampa{position:absolute;left:-9999px}
+#error{margin:0;color:#8f1d12;font-weight:800}
+.boton{display:block;width:100%;margin-top:14px;margin-bottom:0;padding:16px;border:2px solid transparent;border-radius:14px;background:var(--limon);color:var(--tinta);font:800 1.1rem/1.2 'Bricolage Grotesque',system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.limon .boton{background:var(--tinta);color:#fff}
+.limon .claro{background:transparent;color:var(--tinta);border-color:var(--tinta);font-size:1rem}
+.boton:disabled{opacity:.6}
+
+/* Vídeo */
+.video{position:relative;width:min(300px,100%);margin:16px auto 0;aspect-ratio:9/16;border-radius:32px;overflow:hidden;border:8px solid var(--tinta);background:var(--hoja);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:1.4rem}
+.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+
+/* Planes */
+.planes{display:grid;gap:12px}
+@media (min-width:560px){.planes{grid-template-columns:1fr 1fr}}
+.planes article{background:#fff;border-radius:20px;padding:20px}
+.planes .nutri{background:var(--tinta);color:#fff}
+.precio{margin:0 0 12px}
+.precio b{font-size:2.6rem;line-height:1;color:var(--tomate)}
+.nutri .precio b{color:var(--limon)}
+.planes li{padding:6px 0 6px 28px;position:relative}
+.planes li:before{content:"✓";position:absolute;left:0;font-weight:800;color:var(--hoja)}
+.planes .nutri li:before{color:var(--limon)}
+.planes article>p:last-child{margin-bottom:0}
+mark{background:var(--limon);color:inherit;font-weight:800;padding:0 4px}
+.nota{font-size:.95rem;margin-bottom:0}
+
+.ideas li{display:flex;gap:14px;padding:10px 0}
+.ideas i{font-style:normal;font-size:2rem;line-height:1.2}
+footer{text-align:center;padding:12px 20px 36px}
+footer .marca{color:var(--tinta);margin:0;font-size:1.3rem}

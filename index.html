@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorteo de lanzamiento</title>
+<meta name="description" content="Sorteo de 16 premios: tu menú semanal y la lista de la compra, ya hechos.">
+<meta property="og:title" content="Sorteo: 16 premios de menús semanales">
+<meta property="og:description" content="Tu menú semanal y la lista de la compra, ya hechos. Cierra el domingo 3 a las 13:00.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="marca">Menú Resuelto</p>
+  <h1>¿Qué comemos mañana? <span>Que ya esté decidido.</span></h1>
+  <div class="portada">
+    <svg viewBox="0 0 400 260" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="260" fill="#e4512f"/>
+      <path d="M0 0h400L0 260z" fill="#ea6a3f"/>
+      <g fill="#ffd83d"><rect x="52" y="60" width="9" height="150" rx="4"/><rect x="38" y="42" width="6" height="58" rx="3"/><rect x="53" y="42" width="6" height="58" rx="3"/><rect x="68" y="42" width="6" height="58" rx="3"/><path d="M38 92h36q0 26-18 26T38 92z"/><rect x="342" y="120" width="9" height="90" rx="4"/><path d="M342 42q24 20 18 84h-18z"/></g>
+      <circle cx="200" cy="130" r="108" fill="#32173a" opacity=".25"/>
+      <circle cx="200" cy="126" r="105" fill="#fff"/><circle cx="200" cy="126" r="82" fill="#f3f7ee"/>
+      <path d="M134 118q10-52 62-50 8 34-14 58-26 14-48-8z" fill="#236b45"/><path d="M142 116q22-18 48-40" stroke="#d5efd9" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="238" cy="96" r="25" fill="#e4512f"/><circle cx="238" cy="96" r="17" fill="#f58a68"/><g fill="#ffd83d"><circle cx="232" cy="90" r="3"/><circle cx="245" cy="91" r="3"/><circle cx="238" cy="104" r="3"/></g>
+      <path d="M198 142q30-22 66 0-2 38-36 40-30-4-30-40z" fill="#fff" stroke="#e6e9df" stroke-width="3"/><circle cx="231" cy="156" r="15" fill="#ffd83d"/>
+      <path d="M140 150q22-12 46 4 2 26-18 34-26-6-28-38z" fill="#c9824a"/><path d="M150 158l26 14M148 168l20 12" stroke="#8d5328" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <img src="img/portada.jpg" alt="">
+  </div>
+  <p class="entradilla">Tu menú de la semana y la lista de la compra, hechos. Para estrenarlo <b>sorteamos 16 premios</b>.</p>
+  <div id="cuenta" role="timer">
+    <p><b id="d">0</b>días</p><p><b id="h">0</b>horas</p><p><b id="m">0</b>min</p><p><b id="s">0</b>seg</p>
+  </div>
+  <p class="fechas">Cierra el <b>domingo 3 de enero a las 13:00</b>. Resultado ese día a las <b>18:00</b>.</p>
+  <a class="boton" href="#participa">Participar gratis</a>
+  <div class="marcador"><p><b id="personas">–</b>personas participando</p><p><b id="total">–</b>participaciones</p></div>
+</header>
+
+<main>
+<section class="blanco">
+  <h2>Los 16 premios</h2>
+  <ul class="premios">
+    <li class="gordo"><b>2</b><span><strong>1 mes gratis de Organización</strong>Para todo tu hogar</span></li>
+    <li class="nutri"><b>1</b><span><strong>1 mes gratis de Plan Nutrición</strong>Se desbloquea invitando</span></li>
+    <li><b>3</b><span><strong>50 % el primer mes</strong>Organización por 10 €</span></li>
+    <li><b>10</b><span><strong>5 € de descuento</strong>En cualquier modalidad</span></li>
+  </ul>
+</section>
+
+<section class="menta">
+  <h2>Así participas</h2>
+  <ol class="pasos">
+    <li><strong>Regístrate</strong>Con tu Instagram, siguiendo a <a class="insta" href="#">@tu_usuario</a>, o con tu nombre completo si vienes de WhatsApp. Ya entras en los premios de Organización.</li>
+    <li><strong>Comparte tu enlace</strong>Con un registro hecho desde él, entras también en el premio de Nutrición.</li>
+    <li><strong>Suma participaciones</strong>Cada registro con tu enlace te da 1 participación extra, hasta 10.</li>
+  </ol>
+</section>
+
+<section id="participa" class="limon">
+  <h2>Participa</h2>
+  <form id="form">
+    <fieldset><legend>¿Cómo participas?</legend>
+      <label class="via"><input type="radio" name="via" value="ig" checked> 📸 Instagram</label>
+      <label class="via"><input type="radio" name="via" value="wa"> 💬 WhatsApp</label>
+    </fieldset>
+    <label><span id="lUsuario">Tu usuario de Instagram</span><input name="usuario" required maxlength="60" autocorrect="off" aria-describedby="ayuda"></label>
+    <p id="ayuda"></p>
+    <label><span><span id="lRef">Quién te invitó</span> (opcional)</span><input name="ref" maxlength="60" autocorrect="off" autocapitalize="none"></label>
+    <input name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="boton" id="registrar">Registrarme</button>
+    <button class="boton claro" id="consultar" type="button">Ya estoy dentro: ver mis participaciones</button>
+    <p id="error" role="alert"></p>
+  </form>
+  <div id="exito" hidden>
+    <h3 id="saludo"></h3>
+    <p>Tus participaciones:</p>
+    <div class="marcador"><p><b id="mOrg">0</b>Organización</p><p><b id="mDieta">0</b>Nutrición</p><p><b id="mRefs">0</b>invitados</p></div>
+    <p id="siguiente"></p>
+    <input id="enlace" readonly aria-label="Tu enlace">
+    <a class="boton" id="whatsapp" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <button class="boton claro" id="copiar">Copiar enlace</button>
+    <button class="boton claro" id="historia">Compartir en otra app</button>
+  </div>
+</section>
+
+<section class="blanco">
+  <h2>Así se ve tu semana</h2>
+  <p>Abres la app y ya tienes el menú y la lista de la compra.</p>
+  <div class="video"><span>🎬<br>Vídeo muy pronto</span><video src="video/semana.mp4" controls playsinline preload="metadata"></video></div>
+</section>
+
+<section class="menta">
+  <h2>Elige cuánto quieres delegar</h2>
+  <div class="planes">
+    <article>
+      <h3>Organización</h3>
+      <p class="precio"><b>20 €</b> al mes</p>
+      <ul><li>Menú semanal con lo que ya cocináis en casa</li><li>Lista de la compra para ir tachando</li><li>Un menú base para todo el hogar</li></ul>
+      <p>También 50 € al trimestre. <mark>Tarifa fundador: 100 € al año, solo 10 plazas.</mark></p>
+    </article>
+    <article class="nutri">
+      <h3>Nutrición</h3>
+      <p class="precio"><b>30 €</b> al mes</p>
+      <ul><li>Todo lo de Organización</li><li>Calorías y macros calculados</li><li>Objetivos y seguimiento</li></ul>
+      <p>5 € menos al mes por cada amigo tuyo que sea cliente de pago, hasta 10 €.</p>
+    </article>
+  </div>
+  <p class="nota">El Plan Nutrición está pensado para personas sin patologías. Con un diagnóstico hace falta la pauta de tu médico o dietista-nutricionista.</p>
+</section>
+
+<section class="blanco">
+  <h2>Tus recetas y tu despensa</h2>
+  <ul class="ideas">
+    <li><i>🎙️</i><span><strong>Tus platos de siempre</strong>Nos cuentas qué cocináis, con un audio corto o una lista, y lo vamos rotando.</span></li>
+    <li><i>🥕</i><span><strong>Lo que tengas por gastar</strong>Apúntalo en la app antes del jueves a las 20:00 y entra en el menú.</span></li>
+    <li><i>👨‍👩‍👧</i><span><strong>¿Alguien come distinto?</strong>Un menú paralelo (vegetariano, alergias u otro objetivo) tiene coste adicional.</span></li>
+  </ul>
+  <a class="boton" href="#participa">Participar en el sorteo</a>
+</section>
+</main>
+<footer><p class="marca">Menú Resuelto</p><a class="insta" href="#">@tu_usuario</a></footer>
+<script src="script.js"></script>
+</body>
+</html>
