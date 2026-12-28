@@ -12,7 +12,10 @@
 </head>
 <body>
 <header>
-  <p class="marca">Menú Resuelto</p>
+  <div class="cabecera">
+    <img class="logo" src="img/logo.png" alt="" onerror="this.remove()">
+    <p class="marca">Menú Resuelto</p>
+  </div>
   <h1>¿Qué comemos mañana? <span>Que ya esté decidido.</span></h1>
   <div class="portada">
     <svg viewBox="0 0 400 260" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
@@ -96,15 +99,19 @@
   <div class="planes">
     <article>
       <h3>Organización</h3>
-      <p class="precio"><b>20 €</b> al mes</p>
       <ul><li>Menú semanal con lo que ya cocináis en casa</li><li>Lista de la compra para ir tachando</li><li>Un menú base para todo el hogar</li></ul>
-      <p>También 50 € al trimestre. <mark>Tarifa fundador: 100 € al año, solo 10 plazas.</mark></p>
+      <div class="tarifas">
+        <p><b>20 €</b><span><strong>al mes</strong>Mes a mes</span></p>
+        <p><b>50 €</b><span><strong>al trimestre</strong>Sale a 16,67 € al mes</span></p>
+        <p class="fundador"><b>100 €</b><span><strong>al año</strong>Sale a 8,33 € al mes. Tarifa fundador, solo 10 plazas</span></p>
+      </div>
     </article>
     <article class="nutri">
       <h3>Nutrición</h3>
-      <p class="precio"><b>30 €</b> al mes</p>
       <ul><li>Todo lo de Organización</li><li>Calorías y macros calculados</li><li>Objetivos y seguimiento</li></ul>
-      <p>5 € menos al mes por cada amigo tuyo que sea cliente de pago, hasta 10 €.</p>
+      <p class="consulta">¿Quieres saber el precio?</p>
+      <p>Cuéntame tu objetivo y te lo digo por mensaje.</p>
+      <a class="boton" id="preguntar" href="#" target="_blank" rel="noopener">Pregúntame por Nutrición</a>
     </article>
   </div>
 </section>
@@ -118,8 +125,19 @@
   </ul>
   <a class="boton" href="#participa">Participar en el sorteo</a>
 </section>
+
+<section class="menta">
+  <h2>Bases del sorteo</h2>
+  <ul class="ideas">
+    <li><i>📅</i><span><strong>Cierre y resultado</strong>Puedes apuntarte hasta el domingo 3 de enero a las 13:00. Publico los ganadores a las 18:00.</span></li>
+    <li><i>🎁</i><span><strong>Un premio por persona</strong>Nadie puede ganar dos veces.</span></li>
+    <li><i>⏰</i><span><strong>24 horas para aceptar</strong>Cuentan desde que publico el resultado. Si no aceptas a tiempo, el premio pasa a una persona de reserva.</span></li>
+    <li><i>✅</i><span><strong>72 horas para canjear</strong>Cuentan desde que aceptas. Si no lo canjeas a tiempo, el premio se pierde.</span></li>
+  </ul>
+</section>
 </main>
 <footer><p class="marca">Menú Resuelto</p><a class="insta" href="#">@tu_usuario</a></footer>
 <script src="script.js"></script>
+<script>document.querySelector('#preguntar').href = 'https://ig.me/m/' + INSTAGRAM;</script>
 </body>
 </html>
