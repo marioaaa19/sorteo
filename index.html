@@ -6,6 +6,7 @@
 <title>Mi Menú Organizado: sorteo de lanzamiento</title>
 <meta name="description" content="Sorteo de 16 premios: tu menú semanal y la lista de la compra, ya hechos.">
 <meta property="og:title" content="Mi Menú Organizado: sorteo de 16 premios">
+<meta property="og:image" content="https://marioaaa19.github.io/MiMenuOrganizado/logo.png">
 <meta property="og:description" content="Tu menú semanal y la lista de la compra, ya hechos. Cierra el domingo 3 a las 13:00.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -46,7 +47,7 @@
   <h2>Los 16 premios</h2>
   <ul class="premios">
     <li class="gordo"><b>2</b><span><strong>1 mes gratis de Organización</strong>Para todo tu hogar</span></li>
-    <li class="nutri"><b>1</b><span><strong>1 mes gratis de Plan Nutrición</strong>Se desbloquea invitando</span></li>
+    <li class="nutri"><b>1</b><span><strong>1 mes gratis de Plan Nutrición</strong>Entras solo con registrarte</span></li>
     <li><b>3</b><span><strong>50 % el primer mes</strong>Organización por 10 €</span></li>
     <li><b>10</b><span><strong>5 € de descuento</strong>En cualquier modalidad</span></li>
   </ul>
@@ -55,9 +56,8 @@
 <section class="menta">
   <h2>Así participas</h2>
   <ol class="pasos">
-    <li><strong>Regístrate</strong>Con tu Instagram, siguiendo a <a class="insta" href="#">@tu_usuario</a>, o con tu nombre completo si vienes de WhatsApp. Ya entras en los premios de Organización.</li>
-    <li><strong>Comparte tu enlace</strong>Con un registro hecho desde él, entras también en el premio de Nutrición.</li>
-    <li><strong>Suma participaciones</strong>Cada registro con tu enlace te da 1 participación extra, hasta 10.</li>
+    <li><strong>Regístrate</strong>Con tu usuario de Instagram, o con tu nombre completo si vienes de WhatsApp. Con una sola inscripción entras en los dos sorteos: Organización y Nutrición.</li>
+    <li><strong>Suma participaciones, si quieres</strong>Comparte tu enlace. Cada registro hecho desde él te da 1 participación extra en los dos sorteos, hasta 10.</li>
   </ol>
 </section>
 
@@ -120,7 +120,7 @@
   <h2>Tus recetas y tu despensa</h2>
   <ul class="ideas">
     <li><i>🎙️</i><span><strong>Tus platos de siempre</strong>Me cuentas qué cocináis, con un audio corto o una lista, y yo lo voy rotando.</span></li>
-    <li><i>🥕</i><span><strong>Lo que tengas por gastar</strong>Apúntalo en la app antes del jueves a las 20:00 y entra en el menú.</span></li>
+    <li><i>🥕</i><span><strong>Lo que tengas por gastar</strong>Apúntalo en la app antes de que prepare tu próximo menú. Verás cuánto tiempo te queda.</span></li>
     <li><i>👨‍👩‍👧</i><span><strong>¿Alguien come distinto?</strong>Un menú paralelo (vegetariano, alergias u otro objetivo) tiene coste adicional.</span></li>
   </ul>
   <a class="boton" href="#participa">Participar en el sorteo</a>
@@ -138,8 +138,35 @@
 </main>
 <footer><p class="marca">Mi Menú Organizado</p><a class="insta" href="#">@tu_usuario</a></footer>
 <script src="script.js"></script>
-<script>document.querySelector('#preguntar').href = 'https://ig.me/m/' + INSTAGRAM;</script>
+<script>document.querySelector('#preguntar').href = 'https://ig.me/m/' + INSTAGRAM;
+// Texto de ayuda del registro con Instagram
+const ayudaIg = () => { if (form.via.value !== 'wa') document.querySelector('#ayuda').textContent = 'Escríbelo tal como sale en tu perfil.'; };
+form.addEventListener('change', ayudaIg); ayudaIg();
+// Cuando cierra el sorteo, la web cambia sola. A las 18:00 dirige al resultado y al servicio
+(() => {
+  const APP = 'https://marioaaa19.github.io/MiMenuOrganizado/info.html', RESULTADO = new Date('2027-01-03T18:00:00+01:00');
+  const q = s => document.querySelector(s), boton = q('header .boton'), otro = [...document.querySelectorAll('main a.boton')].find(a => a.getAttribute('href') === '#participa');
+  let fase = 0;
+  const mira = () => {
+    const f = Date.now() >= RESULTADO ? 2 : Date.now() >= CIERRE ? 1 : 0;
+    if (f === fase) return;
+    fase = f;
+    q('#participa h2').textContent = 'Sorteo cerrado';
+    form.querySelector('fieldset').nextElementSibling.before(Object.assign(document.createElement('p'), {id: 'fin'}));
+    document.querySelectorAll('#fin').forEach((x, i, l) => { if (i < l.length - 1) x.remove(); });
+    q('#fin').textContent = 'Ya no se admiten registros. Si te apuntaste, puedes ver tus participaciones.';
+    form.ref.closest('label').hidden = true;
+    form.usuario.placeholder = '';
+    boton.textContent = 'Ver mis participaciones';
+    if (otro) otro.textContent = 'Ver mis participaciones';
+    document.querySelectorAll('#whatsapp,#copiar,#historia,#enlace,#siguiente').forEach(x => { x.hidden = true; });
+    if (f < 2) return;
+    q('#cuenta').innerHTML = '<p class="cerrado">El sorteo ha terminado. ¡Gracias por participar!</p>';
+    q('.fechas').innerHTML = 'Mira el resultado en Instagram: <a target="_blank" rel="noopener"></a>';
+    Object.assign(q('.fechas a'), {textContent: '@' + INSTAGRAM, href: 'https://instagram.com/' + INSTAGRAM});
+    [boton, otro].forEach(b => { if (b) { b.textContent = 'Ver cómo funciona el servicio'; b.href = APP; } });
+  };
+  mira(); setInterval(mira, 1000);
+})();</script>
 </body>
-</html>
-
 </html>
