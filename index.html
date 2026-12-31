@@ -7,15 +7,41 @@
 <meta name="description" content="Sorteo de 16 premios: tu menú semanal y la lista de la compra, ya hechos.">
 <meta property="og:title" content="Mi Menú Organizado: sorteo de 16 premios">
 <meta property="og:image" content="https://marioaaa19.github.io/MiMenuOrganizado/logo.png">
-<meta property="og:description" content="Tu menú semanal y la lista de la compra, ya hechos. Cierra el domingo 3 a las 13:00.">
+<meta property="og:description" content="Tu menú semanal y la lista de la compra, ya hechos. Cierra el domingo 3 a las 13:00. Ganadores, a las 18:00 en esta web.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* Desde el cierre: segunda cuenta atrás y tabla de ganadores */
+.fase header{background:var(--hoja)}
+.fase header>:not(.cabecera):not(#directo),.fase .solo-abierto{display:none!important}
+#directo h1{margin-bottom:12px;color:var(--limon)}
+#directo>p{font-size:1.2rem;line-height:1.35;margin:0 0 16px}
+#reloj2{display:flex;gap:8px;margin-bottom:20px}
+#reloj2 p{flex:1;margin:0;padding:14px 4px;border-radius:18px;background:var(--limon);color:var(--tinta);text-align:center}
+#reloj2 b{display:block;font-size:clamp(2.6rem,14vw,3.8rem);line-height:1;font-variant-numeric:tabular-nums}
+#ganadores{width:100%;border-collapse:separate;border-spacing:0;background:#fff;color:var(--tinta);border-radius:24px;overflow:hidden;text-align:left;line-height:1.25}
+#ganadores th,#ganadores td{padding:13px 16px;vertical-align:middle}
+#ganadores thead th{background:var(--tinta);color:#fff}
+#ganadores tbody tr:nth-child(even){background:var(--fondo)}
+#ganadores tbody tr.top{background:var(--limon)}
+#ganadores tbody th{width:52%;font-size:1.15rem;font-weight:800;overflow-wrap:anywhere}
+.nota{margin-top:16px!important}
+.muestra{background:var(--tomate);color:#fff;padding:8px 12px;border-radius:10px;font-weight:800}
+</style>
 </head>
 <body>
 <header>
   <div class="cabecera">
     <img class="logo" src="logo.png" alt="" onerror="this.remove()">
     <p class="marca">Mi Menú Organizado</p>
+  </div>
+  <div id="directo" hidden>
+    <h1></h1>
+    <p id="aviso"></p>
+    <div id="reloj2" role="timer"></div>
+    <table id="ganadores"><thead><tr><th scope="col">Nombre</th><th scope="col">Premio</th></tr></thead><tbody></tbody></table>
+    <p class="nota" id="nota"></p>
+    <a class="boton" id="accion"></a>
   </div>
   <h1>¿Qué comemos mañana? <span>Que ya esté decidido.</span></h1>
   <div class="portada">
@@ -37,13 +63,13 @@
   <div id="cuenta" role="timer">
     <p><b id="d">0</b>días</p><p><b id="h">0</b>horas</p><p><b id="m">0</b>min</p><p><b id="s">0</b>seg</p>
   </div>
-  <p class="fechas">Cierra el <b>domingo 3 de enero a las 13:00</b>. Resultado ese día a las <b>18:00</b>.</p>
+  <p class="fechas">Cierra el <b>domingo 3 de enero a las 13:00</b>. Ganadores ese día a las <b>18:00</b>, en esta web.</p>
   <a class="boton" href="#participa">Participar gratis</a>
   <div class="marcador"><p><b id="personas">–</b>personas participando</p><p><b id="total">–</b>participaciones</p></div>
 </header>
 
 <main>
-<section class="blanco">
+<section class="blanco solo-abierto">
   <h2>Los 16 premios</h2>
   <ul class="premios">
     <li class="gordo"><b>2</b><span><strong>1 mes gratis de Organización</strong>Para todo tu hogar</span></li>
@@ -53,7 +79,7 @@
   </ul>
 </section>
 
-<section class="menta">
+<section class="menta solo-abierto">
   <h2>Así participas</h2>
   <ol class="pasos">
     <li><strong>Regístrate</strong>Con tu usuario de Instagram, o con tu nombre completo si vienes de WhatsApp. Con una sola inscripción entras en los dos sorteos: Organización y Nutrición.</li>
@@ -129,7 +155,7 @@
 <section class="menta">
   <h2>Bases del sorteo</h2>
   <ul class="ideas">
-    <li><i>📅</i><span><strong>Cierre y resultado</strong>Puedes apuntarte hasta el domingo 3 de enero a las 13:00. Publico los ganadores a las 18:00.</span></li>
+    <li><i>📅</i><span><strong>Cierre y resultado</strong>Puedes apuntarte hasta el domingo 3 de enero a las 13:00. Publico los ganadores a las 18:00 en esta web.</span></li>
     <li><i>🎁</i><span><strong>Un premio por persona</strong>Nadie puede ganar dos veces.</span></li>
     <li><i>⏰</i><span><strong>24 horas para aceptar</strong>Cuentan desde que publico el resultado. Si no aceptas a tiempo, el premio pasa a una persona de reserva.</span></li>
     <li><i>✅</i><span><strong>72 horas para canjear</strong>Cuentan desde que aceptas. Si no lo canjeas a tiempo, el premio se pierde.</span></li>
@@ -142,29 +168,74 @@
 // Texto de ayuda del registro con Instagram
 const ayudaIg = () => { if (form.via.value !== 'wa') document.querySelector('#ayuda').textContent = 'Escríbelo tal como sale en tu perfil.'; };
 form.addEventListener('change', ayudaIg); ayudaIg();
-// Cuando cierra el sorteo, la web cambia sola. A las 18:00 dirige al resultado y al servicio
+// A las 13:00 la web cambia sola: cuenta atrás hasta las 18:00 y, después, la tabla de ganadores.
+// Para ver cómo queda antes del domingo, añade a la dirección ?ver=espera o ?ver=ganadores (salen nombres de ejemplo)
 (() => {
   const APP = 'https://marioaaa19.github.io/MiMenuOrganizado/info.html', RESULTADO = new Date('2027-01-03T18:00:00+01:00');
-  const q = s => document.querySelector(s), boton = q('header .boton'), otro = [...document.querySelectorAll('main a.boton')].find(a => a.getAttribute('href') === '#participa');
-  let fase = 0;
-  const mira = () => {
-    const f = Date.now() >= RESULTADO ? 2 : Date.now() >= CIERRE ? 1 : 0;
-    if (f === fase) return;
-    fase = f;
-    q('#participa h2').textContent = 'Sorteo cerrado';
-    form.querySelector('fieldset').nextElementSibling.before(Object.assign(document.createElement('p'), {id: 'fin'}));
-    document.querySelectorAll('#fin').forEach((x, i, l) => { if (i < l.length - 1) x.remove(); });
-    q('#fin').textContent = 'Ya no se admiten registros. Si te apuntaste, puedes ver tus participaciones.';
+  const PREMIOS = ['Nutrición: 1 mes gratis', ...Array(2).fill('Organización: 1 mes gratis'), ...Array(3).fill('50 % primer mes de Organización'), ...Array(10).fill('5 € de descuento')];
+  const q = s => document.querySelector(s), otro = [...document.querySelectorAll('main a.boton')].find(a => a.getAttribute('href') === '#participa');
+  const prueba = {espera: 1, ganadores: 2}[params.get('ver')] || 0;
+  let fase = 0, listo = false, proxima = 0;
+  const tabla = filas => q('#ganadores tbody').replaceChildren(...filas.map(g => {
+    const tr = document.createElement('tr'), th = document.createElement('th'), td = document.createElement('td');
+    th.scope = 'row'; th.textContent = g.nombre; td.textContent = g.premio;
+    if (/1 mes gratis/.test(g.premio)) tr.className = 'top';
+    tr.append(th, td);
+    return tr;
+  }));
+  const cierra = () => { // 13:00
+    document.body.classList.add('fase');
+    q('#directo').hidden = false;
+    if (prueba) q('#directo').prepend(Object.assign(document.createElement('p'), {className: 'muestra', textContent: 'Vista de prueba: no es el resultado'}));
+    q('#directo h1').textContent = 'Sorteo cerrado';
+    q('#aviso').textContent = 'Los ganadores aparecerán aquí a las 18:00. Faltan:';
+    tabla(PREMIOS.map(premio => ({nombre: '🎁 ?', premio})));
+    q('#nota').hidden = true;
+    Object.assign(q('#accion'), {textContent: 'Ver mis participaciones', href: '#participa'});
+    q('#participa h2').textContent = 'Tus participaciones';
+    form.querySelector('fieldset').nextElementSibling.before(Object.assign(document.createElement('p'), {id: 'fin', textContent: 'Ya no se admiten registros. Si te apuntaste, puedes ver tus participaciones.'}));
     form.ref.closest('label').hidden = true;
+    q('#registrar').hidden = true;
     form.usuario.placeholder = '';
-    boton.textContent = 'Ver mis participaciones';
-    if (otro) otro.textContent = 'Ver mis participaciones';
+    otro.textContent = 'Ver cómo funciona el servicio'; otro.href = APP;
     document.querySelectorAll('#whatsapp,#copiar,#historia,#enlace,#siguiente').forEach(x => { x.hidden = true; });
-    if (f < 2) return;
-    q('#cuenta').innerHTML = '<p class="cerrado">El sorteo ha terminado. ¡Gracias por participar!</p>';
-    q('.fechas').innerHTML = 'Mira el resultado en Instagram: <a target="_blank" rel="noopener"></a>';
-    Object.assign(q('.fechas a'), {textContent: '@' + INSTAGRAM, href: 'https://instagram.com/' + INSTAGRAM});
-    [boton, otro].forEach(b => { if (b) { b.textContent = 'Ver cómo funciona el servicio'; b.href = APP; } });
+  };
+  const espera = () => { // 18:00, mientras llega la tabla
+    q('#reloj2').hidden = true;
+    q('#directo h1').textContent = '¡Ya hay ganadores!';
+    q('#aviso').textContent = 'Cargando los nombres…';
+    proxima = Date.now() + (prueba ? 0 : Math.random() * 3000); // no todos a la vez
+  };
+  const muestra = filas => {
+    listo = true;
+    tabla(filas);
+    q('#directo h1').textContent = 'Estos son los ganadores';
+    q('#aviso').textContent = '¡Enhorabuena! Y gracias a todos por participar.';
+    q('#nota').hidden = false;
+    q('#nota').textContent = '¿Estás en la tabla? Tienes 24 horas para aceptar tu premio. Escríbeme por Instagram o WhatsApp.';
+    Object.assign(q('#accion'), {textContent: 'Ver cómo funciona el servicio', href: APP});
+  };
+  const pide = async () => {
+    proxima = Date.now() + 12000 + Math.random() * 8000;
+    if (prueba) return muestra(PREMIOS.map((premio, i) => ({nombre: i % 3 ? 'Ejemplo ' + 'ABC'[i % 3] + '. ' + (i + 1) : '@usuario_ejemplo_' + (i + 1), premio})));
+    try {
+      const j = await (await fetch(API + '?ver=ganadores')).json();
+      if (j.listo && j.ganadores.length) return muestra(j.ganadores);
+    } catch {}
+    if (!listo) q('#aviso').textContent = 'Están a punto de salir. No cierres esta página: aparecerán solos.';
+  };
+  const mira = () => {
+    const f = prueba || (Date.now() >= RESULTADO ? 2 : Date.now() >= CIERRE ? 1 : 0);
+    if (f && !fase) cierra();
+    if (f === 2 && fase < 2) espera();
+    fase = f;
+    if (f === 1) {
+      const t = Math.max(0, RESULTADO - Date.now()), d = Math.floor(t / 864e5);
+      const partes = [[Math.floor(t / 36e5) % 24, 'horas'], [Math.floor(t / 6e4) % 60, 'min'], [Math.floor(t / 1e3) % 60, 'seg']];
+      if (d) partes.unshift([d, 'días']);
+      q('#reloj2').innerHTML = partes.map(([n, x]) => `<p><b>${n}</b>${x}</p>`).join('');
+    }
+    if (f === 2 && !listo && !document.hidden && Date.now() >= proxima) pide();
   };
   mira(); setInterval(mira, 1000);
 })();</script>
